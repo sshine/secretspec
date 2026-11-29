@@ -45,6 +45,9 @@ jobs:
           done
           echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
           echo "VERSION=${RELEASE_TAG#v}" >> "$GITHUB_ENV"
+          # Docker tags allow only [A-Za-z0-9_.-], so a SemVer build-metadata
+          # suffix such as +kaos2 becomes _kaos2 in the image tag.
+          echo "IMAGE_TAG=$(printf '%s' "${RELEASE_TAG#v}" | tr '+' '_')" >> "$GITHUB_ENV"
 
       - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
@@ -72,7 +75,7 @@ jobs:
           context: docker
           platforms: linux/amd64,linux/arm64
           push: true
-          tags: ${{ env.IMAGE }}:${{ env.VERSION }}
+          tags: ${{ env.IMAGE }}:${{ env.IMAGE_TAG }}
           labels: |
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
             org.opencontainers.image.version=${{ env.VERSION }}

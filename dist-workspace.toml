@@ -24,7 +24,12 @@ precise-builds = true
 # global setting, so that target is built and attached by
 # cli-windows-arm64.yml instead, leaving the updater intact everywhere dist can
 # provide one.
-targets = ["aarch64-apple-darwin", "aarch64-unknown-linux-gnu", "aarch64-unknown-linux-musl", "x86_64-apple-darwin", "x86_64-unknown-linux-gnu", "x86_64-unknown-linux-musl", "x86_64-pc-windows-msvc"]
+#
+# x86_64-pc-windows-msvc is missing on purpose too: release/0.22.0+kaos2 is a
+# fork build whose container job is gated by every dist target, and the Windows
+# MSVC build is what stalled the kaos1 release. The fork's Windows workflows are
+# disabled; the Linux musl targets stay because the container job consumes them.
+targets = ["aarch64-apple-darwin", "aarch64-unknown-linux-gnu", "aarch64-unknown-linux-musl", "x86_64-apple-darwin", "x86_64-unknown-linux-gnu", "x86_64-unknown-linux-musl"]
 # Path that installers should place binaries in
 install-path = "CARGO_HOME"
 # Whether to install an updater program
