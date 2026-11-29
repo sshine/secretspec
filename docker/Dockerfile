@@ -9,5 +9,6 @@
 #
 # The release workflow stages `linux/<arch>/secretspec` for amd64 and arm64.
 FROM gcr.io/distroless/static-debian12:nonroot
+ARG TARGETARCH
 COPY --chmod=755 linux/${TARGETARCH}/secretspec /secretspec
 ENTRYPOINT ["/secretspec"]
