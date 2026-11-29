@@ -70,8 +70,8 @@ secret. Configure the machine identity in Infisical for **JWT Auth** (static
 keys or a JWKS) or **OIDC Auth** (OIDC discovery), then name the identity and
 the token source in the URI:
 
-```bash
-$ infisical://vault.example.com/{project-id}?env=prod&auth=jwt&identity_id={identity-id}&jwt_file=/var/run/secrets/infisical/token
+```text
+infisical://vault.example.com/{project-id}?env=prod&auth=jwt&identity_id={identity-id}&jwt_file=/var/run/secrets/infisical/token
 ```
 
 - `?auth=jwt` uses Infisical's `jwt-auth` login endpoint; `?auth=oidc` uses
@@ -83,6 +83,9 @@ $ infisical://vault.example.com/{project-id}?env=prod&auth=jwt&identity_id={iden
   `?jwt_file=` or `INFISICAL_JWT_FILE`, or from the Kubernetes ServiceAccount
   token at `/var/run/secrets/kubernetes.io/serviceaccount/token`. A projected
   token with a narrower audience is best supplied with `jwt_file`.
+
+The sources are tried in the listed order: `INFISICAL_JWT` overrides
+`?jwt_file=`, and the URI path overrides `INFISICAL_JWT_FILE`.
 
 Neither endpoint needs `client_id`/`client_secret`. This is the path for a
 Kubernetes pod, a CI job with OIDC, or any workload that already has a token.
