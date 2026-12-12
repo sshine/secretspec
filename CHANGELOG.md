@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.22.0+kaos3] - 2026-12-12
+
 ### Added
 
 - The Infisical provider supports JWT and OIDC machine-identity authentication
@@ -127,6 +129,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   a compatible SecretSpec executable.
 
 ### Fixed
+
+- The published container image uses a distroless static base instead of
+  `scratch`, so providers that read the system CA bundle (Infisical, Vault,
+  cloud secret managers) can complete TLS handshakes, and the process runs as
+  non-root. The image tag replaces the SemVer build metadata `+` with `_`,
+  which Docker tags cannot contain.
 
 - The Node SDK reports both the local native addon error and the platform
   package error when neither can be loaded.
